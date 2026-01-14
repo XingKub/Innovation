@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LongevTrack Garden</title>
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #c2e9fb, #d4fc79);
+  margin: 0;
+}
+.container {
+  max-width: 480px;
+  margin: 30px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+h1 {
+  text-align: center;
+}
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+.garden {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.plant {
+  text-align: center;
+  width: 18%;
+}
+.plant span {
+  font-size: 32px;
+  display: block;
+}
+.card {
+  margin-bottom: 15px;
+}
+label {
+  font-weight: 600;
+}
+select, button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+}
+button {
+  background: #4CAF50;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  background: #43a047;
+}
+.log {
+  margin-top: 15px;
+  background: #f1f8e9;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+footer {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🌱 LongevTrack Garden</h1>
+<div class="subtitle">Grow your healthy life, one day at a time</div>
+
+<div class="garden">
+  <div class="plant"><span id="sleepPlant">🌱</span><small>Sleep</small></div>
+  <div class="plant"><span id="activityPlant">🌱</span><small>Activity</small></div>
+  <div class="plant"><span id="dietPlant">🌱</span><small>Diet</small></div>
+  <div class="plant"><span id="stressPlant">🌱</span><small>Stress</small></div>
+  <div class="plant"><span id="socialPlant">🌱</span><small>Social</small></div>
+</div>
+
+<div class="card">
+<label>😴 Sleep</label>
+<select id="sleep">
+  <option value="2">7–8 hours</option>
+  <option value="1">6 or 9 hours</option>
+  <option value="0">&lt;6 or &gt;9 hours</option>
+</select>
+</div>
+
+<div class="card">
+<label>🏃 Physical Activity</label>
+<select id="activity">
+  <option value="2">≥ 150 minutes</option>
+  <option value="1">60–149 minutes</option>
+  <option value="0">&lt; 60 minutes</option>
+</select>
+</div>
+
+<div class="card">
+<label>🥗 Diet Quality</label>
+<select id="diet">
+  <option value="2">Balanced</option>
+  <option value="1">Mixed</option>
+  <option value="0">Mostly processed</option>
+</select>
+</div>
+
+<div class="card">
+<label>🧠 Stress Level</label>
+<select id="stress">
+  <option value="2">Low 😌</option>
+  <option value="1">Moderate 😐</option>
+  <option value="0">High 😣</option>
+</select>
+</div>
+
+<div class="card">
+<label>🤝 Social Connection</label>
+<select id="social">
+  <option value="2">Frequent</option>
+  <option value="1">Occasional</option>
+  <option value="0">Rare</option>
+</select>
+</div>
+
+<button onclick="waterGarden()">Water Today’s Garden</button>
+
+<div class="log" id="logBox"></div>
+
+<footer>
+Educational use only · Lifestyle tracking · Not medical advice
+</footer>
+</div>
+
+<script>
+const plants = {
+  0: "🌱",
+  1: "🌿",
+  2: "🌳"
+};
+
+let data = JSON.parse(localStorage.getItem("gardenData")) || {
+  days: 0,
+  history: []
+};
+
+function waterGarden() {
+  const sleep = Number(document.getElementById("sleep").value);
+  const activity = Number(document.getElementById("activity").value);
+  const diet = Number(document.getElementById("diet").value);
+  const stress = Number(document.getElementById("stress").value);
+  const social = Number(document.getElementById("social").value);
+
+  document.getElementById("sleepPlant").innerText = plants[sleep];
+  document.getElementById("activityPlant").innerText = plants[activity];
+  document.getElementById("dietPlant").innerText = plants[diet];
+  document.getElementById("stressPlant").innerText = plants[stress];
+  document.getElementById("socialPlant").innerText = plants[social];
+
+  data.days++;
+  data.history.push({
+    date: new Date().toLocaleDateString(),
+    avg: (sleep + activity + diet + stress + social) / 5
+  });
+
+  localStorage.setItem("gardenData", JSON.stringify(data));
+
+  document.getElementById("logBox").innerText =
+    `🌼 Day ${data.days}: Your garden reflects today’s lifestyle balance.`;
+}
+
+</script>
+
+</body>
+</html>
